@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Creative Studio — free online colour and text tools. Create, customize and inspire.">
+<meta name="theme-color" content="#090812">
+<title>Creative Studio — Create. Customize. Inspire.</title>
+<style>
+:root{--bg:#090812;--panel:#121020;--panel2:#18152b;--line:rgba(177,150,255,.18);--text:#f5f1ff;--muted:#aaa2c3;--purple:#a66bff;--blue:#4edbff;--pink:#ff70c8;--radius:20px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 0%,rgba(111,54,190,.22),transparent 38%),radial-gradient(ellipse at 90% 20%,rgba(30,126,190,.13),transparent 35%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.14;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,black,transparent 80%);z-index:-1}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+header{position:sticky;top:0;z-index:10;background:rgba(9,8,18,.78);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.2px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--purple),var(--blue));display:grid;place-items:center;color:#100c20;font-size:20px;box-shadow:0 0 26px #9c61ff55}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;text-transform:uppercase;margin-top:2px}
+nav{display:flex;gap:24px;color:var(--muted);font-size:13px}nav a:hover{color:white}.nav-cta,.button{border:0;border-radius:12px;padding:11px 17px;background:linear-gradient(110deg,var(--purple),#6b8cff);color:#100c20;font-weight:800;cursor:pointer;box-shadow:0 8px 28px #8c5bff30;transition:.2s}.nav-cta:hover,.button:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.hero{padding:88px 0 64px;text-align:center;position:relative}.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:#171329aa;border-radius:999px;padding:8px 13px;color:#d5c6ff;font-size:11px;letter-spacing:1.6px;text-transform:uppercase}.dot{width:7px;height:7px;border-radius:50%;background:#72ffd2;box-shadow:0 0 12px #72ffd2}
+h1{font-size:clamp(44px,8vw,82px);line-height:1.02;letter-spacing:-4px;margin:24px 0 16px}.gradient-text{background:linear-gradient(100deg,#fff 15%,#c99aff 50%,#69dcff 90%);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{max-width:590px;margin:0 auto;color:var(--muted);font-size:17px;line-height:1.7}.hero-actions{display:flex;justify-content:center;gap:12px;margin-top:28px;flex-wrap:wrap}.button.secondary{background:#ffffff08;color:var(--text);border:1px solid var(--line);box-shadow:none}
+.hero-glow{position:absolute;width:340px;height:180px;background:#8a4cff22;filter:blur(80px);left:calc(50% - 170px);top:90px;z-index:-1}
+.section{padding:32px 0 70px;scroll-margin-top:90px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px}.kicker{color:var(--blue);font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:800}.section h2{font-size:30px;letter-spacing:-1px;margin:8px 0 0}.section-head p{color:var(--muted);font-size:13px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.card{background:linear-gradient(145deg,#17142aee,#100e1cee);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 18px 50px #0003;min-width:0}.card h3{margin:0 0 7px;font-size:17px}.sub{color:var(--muted);font-size:12px;line-height:1.55;margin:0 0 18px}.span6{grid-column:span 6}.span12{grid-column:span 12}.span4{grid-column:span 4}
+label{display:block;color:#c9c1df;font-size:12px;margin:0 0 8px}input,select,textarea{font:inherit;color:var(--text);background:#0c0a16;border:1px solid #39304f;border-radius:10px;padding:11px 12px;outline:none;width:100%;min-width:0}input:focus,select:focus,textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px #a66bff20}input[type=color]{height:46px;padding:5px;cursor:pointer}input[type=range]{padding:0;accent-color:var(--purple)}textarea{resize:vertical;min-height:90px}.row{display:flex;gap:12px;align-items:end}.row>*{flex:1}.field{margin-bottom:14px}.mini-btn{border:1px solid var(--line);background:#ffffff08;color:var(--text);padding:10px 12px;border-radius:10px;cursor:pointer;font-size:12px;white-space:nowrap}.mini-btn:hover{border-color:var(--purple);background:#a66bff16}.swatch{height:105px;border-radius:13px;border:1px solid #ffffff22;margin:12px 0;display:flex;align-items:end;padding:12px;font-size:12px;font-weight:800;text-shadow:0 1px 5px #000}.code-row{display:flex;gap:8px;align-items:center}.code-row input{font-family:ui-monospace,monospace;font-size:13px}.palette{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.chip{height:76px;border-radius:11px;border:1px solid #ffffff22;cursor:pointer;position:relative}.chip span{position:absolute;bottom:6px;left:0;right:0;text-align:center;font-size:10px;text-shadow:0 1px 4px #000;font-weight:700}
+.gradient-preview{height:120px;border-radius:13px;border:1px solid #ffffff22;margin:12px 0}.preview{background:#0b0915;border:1px dashed #51436f;border-radius:13px;min-height:120px;padding:20px;display:grid;place-items:center;overflow-wrap:anywhere;text-align:center}.preview-text{max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere}.toggle-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.toggle-row button.active{background:#a66bff25;border-color:var(--purple);color:#e7d8ff}
+.output{font-family:ui-monospace,monospace;font-size:12px;color:#b9f4ff;background:#080711;border:1px solid #302744;padding:12px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:42px}
+.tool-icon{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#a66bff2d,#4edbff20);display:grid;place-items:center;font-size:18px;margin-bottom:14px}
+footer{border-top:1px solid var(--line);padding:28px 0 38px;color:var(--muted);font-size:12px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:#211a36;border:1px solid #7655ac;color:white;padding:11px 16px;border-radius:12px;font-size:13px;transition:.25s;z-index:20;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){nav{display:none}.hero{padding:66px 0 45px}h1{letter-spacing:-2.5px}.span6,.span4{grid-column:span 12}.section-head{display:block}.section-head p{margin-top:10px}.row{flex-wrap:wrap}.palette{grid-template-columns:repeat(5,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#"><span class="logo">✦</span><span>Creative Studio<small>CREATE • CUSTOMIZE • INSPIRE</small></span></a>
+<nav><a href="#colour">Colour Lab</a><a href="#text">Text Studio</a><a href="#extras">More tools</a></nav>
+<a class="nav-cta" href="#colour">Explore tools ↗</a>
+</div></header>
+<main>
+<section class="hero wrap"><div class="hero-glow"></div><div class="eyebrow"><span class="dot"></span> YOUR FREE CREATIVE WORKSPACE</div>
+<h1><span class="gradient-text">Create without</span><br>limits.</h1>
+<p>A little universe of colour and typography tools. Experiment, customize, and bring your ideas to life — right in your browser.</p>
+<div class="hero-actions"><a class="button" href="#colour">Explore the studio&nbsp; →</a><a class="button secondary" href="#text">Style some text</a></div>
+</section>
+<section class="section wrap" id="colour">
+<div class="section-head"><div><div class="kicker">01 / Colour playground</div><h2>Colour Lab <span class="gradient-text">✦</span></h2></div><p>Pick a colour, build a gradient, or discover a palette.</p></div>
+<div class="grid">
+<article class="card span6"><div class="tool-icon">🎨</div><h3>Colour picker</h3><p class="sub">Choose a colour and copy its HEX, RGB or HSL value.</p>
+<div class="row"><div class="field"><label for="colorInput">Choose your colour</label><input type="color" id="colorInput" value="#9b6bff"></div><div class="field"><label for="hexInput">HEX value</label><input id="hexInput" value="#9B6BFF" maxlength="7"></div></div>
+<div class="swatch" id="colorSwatch">YOUR COLOUR</div>
+<div class="field"><label>RGB</label><div class="code-row"><input id="rgbOut" readonly><button class="mini-btn copy" data-target="rgbOut">Copy</button></div></div>
+<div class="field"><label>HSL</label><div class="code-row"><input id="hslOut" readonly><button class="mini-btn copy" data-target="hslOut">Copy</button></div></div>
+<div class="code-row"><input id="hexOut" readonly><button class="mini-btn copy" data-target="hexOut">Copy HEX</button></div>
+</article>
+<article class="card span6"><div class="tool-icon">🌈</div><h3>Gradient generator</h3><p class="sub">Mix two colours and create a CSS gradient.</p>
+<div class="row"><div class="field"><label for="gradA">Colour one</label><input type="color" id="gradA" value="#8b5cf6"></div><div class="field"><label for="gradB">Colour two</label><input type="color" id="gradB" value="#22d3ee"></div></div>
+<div class="field"><label for="gradAngle">Gradient angle: <b id="angleValue">120°</b></label><input type="range" min="0" max="360" value="120" id="gradAngle"></div>
+<div class="gradient-preview" id="gradientPreview"></div>
+<div class="code-row"><input id="gradientCode" readonly><button class="mini-btn copy" data-target="gradientCode">Copy CSS</button></div>
+</article>
+<article class="card span12"><div class="tool-icon">🪄</div><h3>Palette generator</h3><p class="sub">Generate a fresh five-colour palette. Tap any swatch to copy its HEX code.</p>
+<div class="palette" id="palette"></div><div style="margin-top:14px"><button class="button" id="newPalette">Generate palette ↻</button></div>
+</article>
+</div>
+</section>
+<section class="section wrap" id="text">
+<div class="section-head"><div><div class="kicker">02 / Typography playground</div><h2>Text Studio <span class="gradient-text">✦</span></h2></div><p>Style a message and preview it instantly.</p></div>
+<div class="grid">
+<article class="card span6"><div class="tool-icon">✍️</div><h3>Live text styler</h3><p class="sub">Type something, then adjust its look.</p>
+<div class="field"><label for="textInput">Your text</label><textarea id="textInput">Your creativity starts here.</textarea></div>
+<div class="row"><div class="field"><label for="fontSelect">Font style</label><select id="fontSelect"><option value="Arial, sans-serif">Modern Sans</option><option value="Georgia, serif">Elegant Serif</option><option value="'Courier New', monospace">Mono</option><option value="cursive">Handwritten</option></select></div><div class="field"><label for="textColor">Text colour</label><input type="color" id="textColor" value="#e8d9ff"></div></div>
+<div class="row"><div class="field"><label for="fontSize">Font size: <b id="sizeValue">32px</b></label><input type="range" id="fontSize" min="12" max="64" value="32"></div><div class="field"><label for="textBg">Preview background</label><input type="color" id="textBg" value="#171329"></div></div>
+<div class="toggle-row"><button class="mini-btn active" id="boldBtn"><b>B</b> Bold</button><button class="mini-btn" id="italicBtn"><i>I</i> Italic</button><button class="mini-btn" id="underlineBtn"><u>U</u> Underline</button></div>
+</article>
+<article class="card span6"><div class="tool-icon">💫</div><h3>Live preview</h3><p class="sub">Your styled text, ready to inspire.</p>
+<div class="preview" id="textPreview"><div class="preview-text" id="previewText">Your creativity starts here.</div></div>
+<div style="margin-top:14px"><label>CSS output</label><div class="output" id="cssOutput"></div></div>
+<div style="margin-top:10px"><button class="button" id="copyCss">Copy CSS ↗</button></div>
+</article>
+<article class="card span6" id="extras"><div class="tool-icon">🔤</div><h3>Text case converter</h3><p class="sub">Switch between common text cases.</p>
+<div class="field"><label for="caseInput">Enter text</label><textarea id="caseInput" placeholder="Type or paste your text here..."></textarea></div>
+<div class="row"><button class="mini-btn" data-case="upper">UPPERCASE</button><button class="mini-btn" data-case="lower">lowercase</button><button class="mini-btn" data-case="title">Title Case</button></div>
+<div class="field" style="margin-top:14px"><label for="caseOutput">Result</label><textarea id="caseOutput" readonly placeholder="Your converted text appears here..."></textarea></div>
+<button class="mini-btn copy" data-target="caseOutput">Copy result</button>
+</article>
+<article class="card span6"><div class="tool-icon">✨</div><h3>Fancy text</h3><p class="sub">Try a few Unicode text styles. Some characters may look different across devices.</p>
+<div class="field"><label for="fancyInput">Your words</label><input id="fancyInput" placeholder="Creative Studio"></div>
+<div class="field"><label>Bold style</label><div class="code-row"><input id="fancyBold" readonly><button class="mini-btn copy" data-target="fancyBold">Copy</button></div></div>
+<div class="field"><label>Monospace style</label><div class="code-row"><input id="fancyMono" readonly><button class="mini-btn copy" data-target="fancyMono">Copy</button></div></div>
+<div class="field"><label>Full-width style</label><div class="code-row"><input id="fancyFull" readonly><button class="mini-btn copy" data-target="fancyFull">Copy</button></div></div>
+</article>
+</div>
+</section>
+</main>
+<footer><div class="wrap foot"><span>✦ <b>Creative Studio</b> — Your imagination. Your creation. Your studio.</span><span>Free to use · No account · No ads · Your work stays in your browser</span></div></footer>
+<div class="toast" id="toast">Copied!</div>
+<script>
+const $=id=>document.getElementById(id);
+function toast(msg="Copied to clipboard!"){const t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1800)}
+async function copyText(value){try{await navigator.clipboard.writeText(value);toast()}catch(e){toast("Copy isn't available here — select the text instead.")}}
+document.querySelectorAll(".copy").forEach(b=>b.addEventListener("click",()=>copyText($(b.dataset.target).value)));
+function validHex(v){return /^#[0-9a-fA-F]{6}$/.test(v)}
+function rgb(hex){let n=parseInt(hex.slice(1),16);return [(n>>16)&255,(n>>8)&255,n&255]}
+function hsl(hex){let [r,g,b]=rgb(hex).map(x=>x/255),max=Math.max(r,g,b),min=Math.min(r,g,b),h=0,s=0,l=(max+min)/2;if(max!==min){let d=max-min;s=l>.5?d/(2-max-min):d/(max+min);switch(max){case r:h=(g-b)/d+(g<b?6:0);break;case g:h=(b-r)/d+2;break;case b:h=(r-g)/d+4;break}h*=60}return [Math.round(h),Math.round(s*100),Math.round(l*100)]}
+function updateColour(hex){if(!validHex(hex))return;hex=hex.toUpperCase();$("colorInput").value=hex;$("hexInput").value=hex;$("hexOut").value=hex;let [r,g,b]=rgb(hex),[h,s,l]=hsl(hex);$("rgbOut").value=`rgb(${r}, ${g}, ${b})`;$("hslOut").value=`hsl(${h}, ${s}%, ${l}%)`;$("colorSwatch").style.background=hex;$("colorSwatch").textContent=hex}
+$("colorInput").addEventListener("input",e=>updateColour(e.target.value));$("hexInput").addEventListener("input",e=>{if(validHex(e.target.value))updateColour(e.target.value)});
+function updateGradient(){let a=$("gradA").value,b=$("gradB").value,angle=$("gradAngle").value,css=`linear-gradient(${angle}deg, ${a}, ${b})`;$("angleValue").textContent=angle+"°";$("gradientPreview").style.background=css;$("gradientCode").value=`background: ${css};`}
+["gradA","gradB","gradAngle"].forEach(id=>$(id).addEventListener("input",updateGradient));
+function randomHex(){return "#"+Math.floor(Math.random()*16777215).toString(16).padStart(6,"0")}
+function makePalette(){let colors=Array.from({length:5},randomHex);$("palette").innerHTML="";colors.forEach(c=>{let d=document.createElement("button");d.className="chip";d.style.background=c;d.setAttribute("aria-label","Copy "+c);let s=document.createElement("span");s.textContent=c.toUpperCase();d.append(s);d.addEventListener("click",()=>copyText(c.toUpperCase()));$("palette").append(d)})}
+$("newPalette").addEventListener("click",makePalette);
+let flags={bold:true,italic:false,underline:false};
+function updateText(){let text=$("textInput").value||"Your creativity starts here.",size=$("fontSize").value,color=$("textColor").value,bg=$("textBg").value,font=$("fontSelect").value;let p=$("previewText");p.textContent=text;p.style.fontFamily=font;p.style.fontSize=size+"px";p.style.color=color;p.style.fontWeight=flags.bold?"700":"400";p.style.fontStyle=flags.italic?"italic":"normal";p.style.textDecoration=flags.underline?"underline":"none";$("textPreview").style.background=bg;$("sizeValue").textContent=size+"px";$("cssOutput").textContent=`font-family: ${font};\nfont-size: ${size}px;\ncolor: ${color};\nfont-weight: ${flags.bold?"700":"400"};\nfont-style: ${flags.italic?"italic":"normal"};\ntext-decoration: ${flags.underline?"underline":"none"};`}
+["textInput","fontSelect","textColor","fontSize","textBg"].forEach(id=>$(id).addEventListener("input",updateText));
+[["boldBtn","bold"],["italicBtn","italic"],["underlineBtn","underline"]].forEach(([id,key])=>$(id).addEventListener("click",()=>{flags[key]=!flags[key];$(id).classList.toggle("active",flags[key]);updateText()}));
+$("copyCss").addEventListener("click",()=>copyText($("cssOutput").textContent));
+document.querySelectorAll("[data-case]").forEach(b=>b.addEventListener("click",()=>{let v=$("caseInput").value,mode=b.dataset.case;if(mode==="upper")v=v.toUpperCase();if(mode==="lower")v=v.toLowerCase();if(mode==="title")v=v.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());$("caseOutput").value=v}));
+const mapChars=(str,start)=>Array.from(str).map(ch=>{let cp=ch.codePointAt(0);if(cp>=65&&cp<=90)return String.fromCodePoint(start+cp-65);if(cp>=97&&cp<=122)return String.fromCodePoint(start+26+cp-97);return ch}).join("");
+function updateFancy(){let v=$("fancyInput").value;$("fancyBold").value=mapChars(v,0x1D400);$("fancyMono").value=mapChars(v,0x1D670);$("fancyFull").value=Array.from(v).map(c=>{let n=c.codePointAt(0);return n>=33&&n<=126?String.fromCodePoint(n+0xFEE0):c}).join("")}
+$("fancyInput").addEventListener("input",updateFancy);
+updateColour("#9b6bff");updateGradient();makePalette();updateText();updateFancy();
+</script>
+</body>
+</html>
